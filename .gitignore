@@ -1,0 +1,32 @@
+# 生成产物，绝不入库
+output/
+generated/
+export/
+*.glb
+*.gltf
+*.stl
+*.obj
+*.fbx
+*.step
+*.stp
+
+# 依赖与环境
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 本地临时文件
+*.log
+*.tmp
+.DS_Store
