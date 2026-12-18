@@ -66,8 +66,8 @@
         "每位成员能成功 push 一次空提交到自己的工作分支"
       ],
       "evidence": "docs/evidence/T-004.md",
-      "status": "in_progress",
-      "blocked_by": "需 P0 创建远端仓库后全员克隆"
+      "status": "done",
+      "blocked_by": ""
     },
     {
       "id": "T-005",
