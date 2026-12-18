@@ -1,0 +1,266 @@
+{
+  "version": 1,
+  "updated": "2026-12-17",
+  "project": "CMF 智能设计工作台",
+  "team": ["P0", "P1", "P2", "P3", "P4"],
+  "weeks": 4,
+  "tasks": [
+    {
+      "id": "T-001",
+      "title": "确定选题与需求规格",
+      "owner": "P0",
+      "phase": "week-1",
+      "depends_on": [],
+      "deliverable": "docs/specs/spec.md，含明确不做与失败边界",
+      "acceptance": [
+        "spec.md 含一句话定位、使用者、3-5条可验证能力、明确不做、失败边界、成功判据",
+        "明确不做一节至少3条并写明原因",
+        "全组在飞书确认签字"
+      ],
+      "evidence": "docs/evidence/T-001.md",
+      "status": "done",
+      "blocked_by": ""
+    },
+    {
+      "id": "T-002",
+      "title": "冻结接口契约",
+      "owner": "P0",
+      "phase": "week-1",
+      "depends_on": ["T-001"],
+      "deliverable": "docs/design/design.md 三段契约 JSON + 字段表",
+      "acceptance": [
+        "需求对象、候选方案、导出结果三段契约均有 JSON 示例",
+        "每段契约字段表含类型、单位、必填、取值范围、说明",
+        "契约变更流程已写明"
+      ],
+      "evidence": "docs/evidence/T-002.md",
+      "status": "done",
+      "blocked_by": ""
+    },
+    {
+      "id": "T-003",
+      "title": "建立 CMF 设计规则库",
+      "owner": "P1",
+      "phase": "week-1",
+      "depends_on": ["T-002"],
+      "deliverable": "docs/design/rules.md + index.html 中的规则常量",
+      "acceptance": [
+        "规则库含颜色/材料/工艺枚举与取值",
+        "材料-工艺兼容性白名单完整覆盖7种材料",
+        "评分权重之和为1.0，五个维度齐全"
+      ],
+      "evidence": "docs/evidence/T-003.md",
+      "status": "done",
+      "blocked_by": ""
+    },
+    {
+      "id": "T-004",
+      "title": "搭建 GitHub 仓库与协作规范",
+      "owner": "P0",
+      "phase": "week-1",
+      "depends_on": [],
+      "deliverable": "仓库目录结构、.gitignore、README.md、分支约定",
+      "acceptance": [
+        "目录含 specs/design/tasks/evidence/review/handoffs/prototype",
+        ".gitignore 排除生成产物与 .env",
+        "每位成员能成功 push 一次空提交到自己的工作分支"
+      ],
+      "evidence": "docs/evidence/T-004.md",
+      "status": "in_progress",
+      "blocked_by": "需 P0 创建远端仓库后全员克隆"
+    },
+    {
+      "id": "T-005",
+      "title": "实现 Agent A 需求解析",
+      "owner": "P1",
+      "phase": "week-1",
+      "depends_on": ["T-002", "T-003"],
+      "deliverable": "index.html 中 agentA() 函数",
+      "acceptance": [
+        "输入参数面板状态，输出符合契约1的需求对象",
+        "含 timestamp 字段",
+        "可在无界面情况下单独调用测试"
+      ],
+      "evidence": "docs/evidence/T-005.md",
+      "status": "done",
+      "blocked_by": ""
+    },
+    {
+      "id": "T-006",
+      "title": "实现 Agent B 方案生成",
+      "owner": "P1",
+      "phase": "week-1",
+      "depends_on": ["T-005"],
+      "deliverable": "index.html 中 agentB() 及生成策略",
+      "acceptance": [
+        "生成 P1 保守、P2 均衡、P3 大胆三个方案",
+        "每方案含 objectType、cost、pass、reasons 字段",
+        "成本按材料+工艺正确累加"
+      ],
+      "evidence": "docs/evidence/T-006.md",
+      "status": "done",
+      "blocked_by": ""
+    },
+    {
+      "id": "T-007",
+      "title": "实现 Agent C 机理校核",
+      "owner": "P1",
+      "phase": "week-1",
+      "depends_on": ["T-003", "T-006"],
+      "deliverable": "index.html 中 agentC() 函数",
+      "acceptance": [
+        "PC 材料搭配阳极氧化被否决，给出工艺不兼容原因",
+        "成本超过预算被否决，给出成本超限原因",
+        "通过方案 pass=true 且 reasons 为空数组"
+      ],
+      "evidence": "docs/evidence/T-007.md",
+      "status": "done",
+      "blocked_by": ""
+    },
+    {
+      "id": "T-008",
+      "title": "实现 Agent D 潮流评审与人工确认",
+      "owner": "P1",
+      "phase": "week-2",
+      "depends_on": ["T-007"],
+      "deliverable": "index.html 中 agentD()、bestPlan() 与人工确认流程",
+      "acceptance": [
+        "通过方案获得0-100分及四维评分明细",
+        "bestPlan 返回评分最高的通过方案",
+        "人工点击方案卡片后写入决策日志并更新预览"
+      ],
+      "evidence": "docs/evidence/T-008.md",
+      "status": "done",
+      "blocked_by": ""
+    },
+    {
+      "id": "T-009",
+      "title": "实现参数面板与产品预览",
+      "owner": "P2",
+      "phase": "week-2",
+      "depends_on": ["T-002"],
+      "deliverable": "index.html 中 initUI()、drawProduct()、renderPlans()",
+      "acceptance": [
+        "三类产品、九种颜色、七种材料、十二种工艺、五种风格均可交互",
+        "不兼容工艺置灰并阻止选择",
+        "采纳方案后 SVG 预览按产品类型、颜色、纹理正确渲染"
+      ],
+      "evidence": "docs/evidence/T-009.md",
+      "status": "done",
+      "blocked_by": ""
+    },
+    {
+      "id": "T-010",
+      "title": "实现决策日志与三类导出",
+      "owner": "P2",
+      "phase": "week-2",
+      "depends_on": ["T-008", "T-009"],
+      "deliverable": "index.html 中 log()、exportJSON/BOM/Report()",
+      "acceptance": [
+        "每个 Agent 动作均写入日志，含时间、Agent、结论、说明",
+        "导出 JSON 含 audit.decisions 完整决策链",
+        "导出 BOM 为 CSV 含成本合计",
+        "导出设计说明书含校核结论、评分明细、决策日志"
+      ],
+      "evidence": "docs/evidence/T-010.md",
+      "status": "done",
+      "blocked_by": ""
+    },
+    {
+      "id": "T-011",
+      "title": "端到端垂直切片验证",
+      "owner": "P0",
+      "phase": "week-2",
+      "depends_on": ["T-010"],
+      "deliverable": "docs/evidence/T-011.md 截图+命令输出",
+      "acceptance": [
+        "一条最窄链路跑通：选参数→生成→校核→评审→采纳→导出",
+        "四个 Agent 状态依次点亮，日志无缺失",
+        "三类导出文件内容与界面一致"
+      ],
+      "evidence": "docs/evidence/T-011.md",
+      "status": "pending",
+      "blocked_by": ""
+    },
+    {
+      "id": "T-012",
+      "title": "编写测试用例集与边界验证",
+      "owner": "P4",
+      "phase": "week-3",
+      "depends_on": ["T-011"],
+      "deliverable": "docs/tests.md + tests/ 下 golden cases",
+      "acceptance": [
+        "至少10条用例，覆盖正常、边界、失败情形",
+        "每条含输入、预期、实际、结论",
+        "违规工艺与超预算两类否决有明确用例"
+      ],
+      "evidence": "docs/evidence/T-012.md",
+      "status": "pending",
+      "blocked_by": ""
+    },
+    {
+      "id": "T-013",
+      "title": "部署上线并验证可访问",
+      "owner": "P3",
+      "phase": "week-3",
+      "depends_on": ["T-011"],
+      "deliverable": "docs/deploy.md + 线上 URL",
+      "acceptance": [
+        "deploy.md 写清干净机器从零到跑起来的完整步骤",
+        "线上地址可正常访问，功能与本地一致",
+        "至少在一种浏览器实测通过"
+      ],
+      "evidence": "docs/evidence/T-013.md",
+      "status": "done",
+      "blocked_by": ""
+    },
+    {
+      "id": "T-014",
+      "title": "里程碑独立评审",
+      "owner": "P4",
+      "phase": "week-3",
+      "depends_on": ["T-012", "T-013"],
+      "deliverable": "docs/review/<日期>.md 问题清单",
+      "acceptance": [
+        "每条问题含文件路径+行号、触发条件、影响范围、严重度",
+        "阻断级问题放最前且已清零",
+        "不审自己写的代码"
+      ],
+      "evidence": "docs/evidence/T-014.md",
+      "status": "pending",
+      "blocked_by": ""
+    },
+    {
+      "id": "T-015",
+      "title": "编写个人报告与答辩材料",
+      "owner": "全员各自",
+      "phase": "week-4",
+      "depends_on": ["T-014"],
+      "deliverable": "每人个人报告 + docs/presentation/ 答辩大纲",
+      "acceptance": [
+        "个人报告含全局阐述与个人模块详细说明，清晰区分团队与个人",
+        "答辩大纲覆盖架构、流程、核心功能、创新亮点",
+        "每位成员能讲清自己负责的模块"
+      ],
+      "evidence": "docs/evidence/T-015.md",
+      "status": "pending",
+      "blocked_by": ""
+    },
+    {
+      "id": "T-016",
+      "title": "第四周现场演示与答辩",
+      "owner": "全员",
+      "phase": "week-4",
+      "depends_on": ["T-015"],
+      "deliverable": "现场演示 + 答辩",
+      "acceptance": [
+        "完整展示系统架构、开发流程、核心功能、创新亮点",
+        "现场演示线上地址，全流程无卡顿",
+        "每位成员回答自己模块的提问"
+      ],
+      "evidence": "docs/evidence/T-016.md",
+      "status": "pending",
+      "blocked_by": ""
+    }
+  ]
+}
